@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Character" load_steps=7 format=3 uid="uid://pl5k6pdf48li"]
+
+[ext_resource type="Script" uid="uid://cksfr2iuihibf" path="res://resources/character.gd" id="1_fxyr0"]
+[ext_resource type="Texture2D" uid="uid://c4d20rvpegu1b" path="res://icon.svg" id="1_kcdjo"]
+[ext_resource type="Script" uid="uid://cotegcb2hmrk4" path="res://resources/skill.gd" id="2_1aiyw"]
+[ext_resource type="Resource" uid="uid://cr1rak7c5joxv" path="res://test_resources/shoot.tres" id="3_he3p2"]
+[ext_resource type="Resource" uid="uid://cq0q2tynd4ab4" path="res://test_resources/heal.tres" id="4_kcdjo"]
+[ext_resource type="Resource" uid="uid://b4vfwn1wavdfp" path="res://test_resources/sword.tres" id="4_nqb35"]
+
+[resource]
+script = ExtResource("1_fxyr0")
+character_name = "mantis"
+character_details = ""
+MAX_HEALTH = 50
+img = ExtResource("1_kcdjo")
+skills = Array[ExtResource("2_1aiyw")]([ExtResource("3_he3p2"), ExtResource("4_kcdjo"), ExtResource("3_he3p2")])
+weapon = ExtResource("4_nqb35")
+metadata/_custom_type_script = "uid://cksfr2iuihibf"

@@ -1,0 +1,56 @@
+extends Control
+
+@onready var character_ui_list := $Party.get_children()
+@onready var enemy_ui_list := $EnemyParty.get_children()
+@onready var portrit := $GUI/Portrait
+@onready var details: Label = $GUI/Details
+@onready var passive: Label = $GUI/Passive
+@onready var skill_1: Label = $GUI/Skill1
+@onready var skill_2: Label = $GUI/Skill2
+@onready var skill_3: Label = $GUI/Skill3
+@onready var ulitimate: Label = $GUI/Ulitimate
+@onready var move: Label = $GUI/Move
+@onready var skill_detail: Label = $GUI/SkillDetail
+var skills: Array = []
+
+func _ready():
+	skills = [skill_1,skill_2,skill_3]
+	UIBus.UpdateCharacterStats.connect(_on_character_updated)
+	UIBus.UpdateEnemyStats.connect(_on_enemy_updated)
+	UIBus.UpdateGUI.connect(_on_gui_updated)
+
+func _on_character_updated(characters: Array[Character]) -> void:
+	for i in range(characters.size()): 
+		if i >= character_ui_list.size():
+			continue
+		var char = characters[i]
+		var ui = character_ui_list[i]
+		ui.get_node("Portrait").texture = char.get_img()
+		ui.get_node("HpBar").max_value = char.get_max_health()
+		ui.get_node("HpBar").value = char.get_current_health()
+		ui.get_node("HpBar/HpLabel").text = str(char.get_current_health())
+		ui.get_node("EnergyBar").max_value = char.get_max_energy()
+		ui.get_node("EnergyBar").value = char.get_energy()
+		ui.get_node("EnergyBar/EnergyLabel").text = str(char.get_energy())
+
+func _on_enemy_updated(enemies: Array[Enemy]) -> void:
+	for i in range(enemies.size()): 
+		if i >= enemy_ui_list.size():
+			continue
+		var char = enemies[i]
+		var ui = enemy_ui_list[i]
+		ui.get_node("Portrait").texture = char.get_img()
+		ui.get_node("HpBar").max_value = char.get_max_health()
+		ui.get_node("HpBar").value = char.get_current_health()
+		ui.get_node("HpBar/HpLabel").text = str(char.get_current_health())
+
+func _on_gui_updated(character: Character, skill_index: int) -> void:
+	portrit.texture = character.get_img()
+	details.text = str(character.get_details())
+	skill_1.text = character.get_skill_name(0)
+	skill_2.text = character.get_skill_name(1)
+	skill_3.text = character.get_skill_name(2)
+	for i in range(skills.size()):
+		skills[i].modulate = Color(1, 1, 1,1)
+	skills[skill_index].modulate = Color(1, 0, 0,1) 
+	skill_detail.text = character.get_skill_detail(skill_index)

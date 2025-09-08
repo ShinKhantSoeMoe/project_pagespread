@@ -1,0 +1,225 @@
+[gd_scene load_steps=9 format=3 uid="uid://cet7grqi2f68x"]
+
+[ext_resource type="Script" uid="uid://dydvxn7wj3bll" path="res://game_scripts/battle_manager.gd" id="1_5g7vw"]
+[ext_resource type="Script" uid="uid://cfeqhm1nm74i0" path="res://game_scripts/party_manager.gd" id="2_5joda"]
+[ext_resource type="Script" uid="uid://bftnccoakuv8w" path="res://game_scripts/enemy_manager.gd" id="3_gf131"]
+[ext_resource type="Script" uid="uid://cksfr2iuihibf" path="res://resources/character.gd" id="3_sl17i"]
+[ext_resource type="Resource" uid="uid://pl5k6pdf48li" path="res://test_resources/mantis.tres" id="4_x5h4l"]
+[ext_resource type="Script" uid="uid://blw25tseqom61" path="res://resources/enemy.gd" id="6_x5h4l"]
+[ext_resource type="Resource" uid="uid://bpu388go2w53i" path="res://test_resources/bob.tres" id="7_vtmj2"]
+[ext_resource type="Script" uid="uid://bqcikmexq5vk" path="res://ui_manager.gd" id="8_irjls"]
+
+[node name="BattleScene" type="Node2D"]
+
+[node name="BattleManager" type="Node2D" parent="."]
+script = ExtResource("1_5g7vw")
+
+[node name="PartyManager" type="Node2D" parent="BattleManager"]
+script = ExtResource("2_5joda")
+current_character_resource = Array[ExtResource("3_sl17i")]([ExtResource("4_x5h4l")])
+
+[node name="EnemyManager" type="Node2D" parent="BattleManager"]
+script = ExtResource("3_gf131")
+current_character_resource = Array[ExtResource("6_x5h4l")]([ExtResource("7_vtmj2")])
+
+[node name="UIManager" type="Control" parent="BattleManager"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("8_irjls")
+
+[node name="Party" type="Control" parent="BattleManager/UIManager"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Ch1" type="Control" parent="BattleManager/UIManager/Party"]
+anchors_preset = 0
+offset_left = 541.0
+offset_top = 256.0
+offset_right = 669.0
+offset_bottom = 391.0
+
+[node name="HpBar" type="ProgressBar" parent="BattleManager/UIManager/Party/Ch1"]
+z_index = 1
+layout_mode = 0
+offset_left = 6.0
+offset_top = 137.0
+offset_right = 128.0
+offset_bottom = 164.0
+max_value = 200.0
+value = 150.0
+rounded = true
+show_percentage = false
+
+[node name="HpLabel" type="Label" parent="BattleManager/UIManager/Party/Ch1/HpBar"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -61.5
+offset_top = -13.5
+offset_right = 61.5
+offset_bottom = 13.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "hi"
+horizontal_alignment = 1
+
+[node name="EnergyBar" type="ProgressBar" parent="BattleManager/UIManager/Party/Ch1"]
+modulate = Color(1, 0.7, 0, 1)
+self_modulate = Color(1, 0.466667, 0, 1)
+z_index = 1
+layout_mode = 0
+offset_left = 6.0
+offset_top = 165.0
+offset_right = 128.0
+offset_bottom = 192.0
+max_value = 2.0
+value = 2.0
+rounded = true
+show_percentage = false
+
+[node name="EnergyLabel" type="Label" parent="BattleManager/UIManager/Party/Ch1/EnergyBar"]
+z_index = 1
+layout_mode = 0
+offset_right = 123.0
+offset_bottom = 27.0
+text = "2"
+horizontal_alignment = 1
+
+[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/Party/Ch1"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="EnemyParty" type="Control" parent="BattleManager/UIManager"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Enemy1" type="Control" parent="BattleManager/UIManager/EnemyParty"]
+anchors_preset = 0
+offset_left = 540.0
+offset_top = 83.0
+offset_right = 668.0
+offset_bottom = 218.0
+
+[node name="HpBar" type="ProgressBar" parent="BattleManager/UIManager/EnemyParty/Enemy1"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -31.0
+offset_right = 128.0
+offset_bottom = -4.0
+max_value = 200.0
+value = 150.0
+rounded = true
+show_percentage = false
+
+[node name="HpLabel" type="Label" parent="BattleManager/UIManager/EnemyParty/Enemy1/HpBar"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -61.5
+offset_top = -13.5
+offset_right = 61.5
+offset_bottom = 13.5
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+
+[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/EnemyParty/Enemy1"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GUI" type="Control" parent="BattleManager/UIManager"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Weapon" type="Label" parent="BattleManager/UIManager/GUI"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 392.0
+offset_right = 86.0
+offset_bottom = 415.0
+text = "weapon"
+
+[node name="Details" type="Label" parent="BattleManager/UIManager/GUI"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 236.0
+offset_right = 72.0
+offset_bottom = 311.0
+text = "Mantis
+HP: 
+Energy:"
+
+[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/GUI"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Passive" type="Label" parent="BattleManager/UIManager/GUI"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 329.0
+offset_right = 75.0
+offset_bottom = 352.0
+text = "Passive"
+
+[node name="Skill1" type="Label" parent="BattleManager/UIManager/GUI"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 475.0
+offset_right = 53.0
+offset_bottom = 498.0
+text = "Skill1"
+
+[node name="Skill2" type="Label" parent="BattleManager/UIManager/GUI"]
+layout_mode = 0
+offset_left = 211.0
+offset_top = 480.0
+offset_right = 252.0
+offset_bottom = 503.0
+text = "Skill2"
+
+[node name="Skill3" type="Label" parent="BattleManager/UIManager/GUI"]
+layout_mode = 0
+offset_left = 398.0
+offset_top = 479.0
+offset_right = 439.0
+offset_bottom = 502.0
+text = "Skill3"
+
+[node name="Ulitimate" type="Label" parent="BattleManager/UIManager/GUI"]
+layout_mode = 0
+offset_left = 580.0
+offset_top = 479.0
+offset_right = 648.0
+offset_bottom = 502.0
+text = "Ultimate"
+
+[node name="Move" type="Label" parent="BattleManager/UIManager/GUI"]
+layout_mode = 0
+offset_left = 774.0
+offset_top = 484.0
+offset_right = 817.0
+offset_bottom = 507.0
+text = "Move"
+
+[node name="SkillDetail" type="Label" parent="BattleManager/UIManager/GUI"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 525.0
+offset_right = 107.0
+offset_bottom = 548.0
+text = "skill detail"

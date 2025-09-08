@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Enemy" load_steps=3 format=3 uid="uid://bpu388go2w53i"]
+
+[ext_resource type="Script" uid="uid://blw25tseqom61" path="res://resources/enemy.gd" id="1_1t0x4"]
+[ext_resource type="Texture2D" uid="uid://c4d20rvpegu1b" path="res://icon.svg" id="1_ymi8r"]
+
+[resource]
+script = ExtResource("1_1t0x4")
+enemy_name = "Bob"
+MAX_HEALTH = 20
+img = ExtResource("1_ymi8r")
+metadata/_custom_type_script = "uid://blw25tseqom61"
