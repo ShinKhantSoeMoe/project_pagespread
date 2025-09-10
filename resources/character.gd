@@ -98,3 +98,8 @@ func get_skill_name(index:int):
 
 func get_skill_detail(index: int):
 	return skills[index].get_detail()
+
+func reset_turn():
+	reset_energy()
+	for skill in skills:
+		skill.used = false

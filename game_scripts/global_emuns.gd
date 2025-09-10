@@ -28,14 +28,16 @@ enum SkillTag {
 }
 
 enum SkillTargetType {
-	ALLY_SINGLE,
-	ALLY_MULTIPLE,
-	ALLY_ALL,
-	ENEMY_SINGLE,
-	ENEMY_MULTIPLE,
-	ENEMY_ALL,
+	ALLY,
+	ENEMY,
 	SELF,
-	ALL				#ALL characters
+	ANY
+}
+
+enum SkillTargetAmount {
+	SINGLE,
+	MULTIPLE,
+	ALL
 }
 
 enum WeaponType { 

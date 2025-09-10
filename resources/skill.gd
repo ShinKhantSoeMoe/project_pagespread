@@ -8,6 +8,7 @@ class_name Skill
 @export var base_damage:int = 0
 @export var skill_script: GDScript
 @export var target_type: GlobalEmuns.SkillTargetType
+@export var target_amount: int
 var used: bool = false
 
 
@@ -27,6 +28,12 @@ func set_used(state:bool):
 
 func get_energy_cost():
 	return energy_cost
+
+func get_target_type():
+	return target_type
+
+func get_target_amount():
+	return target_amount
 
 func get_skill_name():
 	return skill_name

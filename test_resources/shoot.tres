@@ -10,5 +10,6 @@ skill_detail = "deal damage to 1 target"
 energy_cost = 2
 base_damage = 3
 skill_script = ExtResource("2_w0tqp")
-target_type = 3
+target_type = 1
+target_amount = 1
 metadata/_custom_type_script = "uid://cotegcb2hmrk4"

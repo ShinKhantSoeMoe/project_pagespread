@@ -11,4 +11,5 @@ energy_cost = 1
 base_damage = 0
 skill_script = ExtResource("2_5wmvd")
 target_type = 0
+target_amount = 1
 metadata/_custom_type_script = "uid://cotegcb2hmrk4"
