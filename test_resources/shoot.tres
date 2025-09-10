@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Skill" load_steps=3 format=3 uid="uid://cr1rak7c5joxv"]
 
-[ext_resource type="Script" uid="uid://cotegcb2hmrk4" path="res://resources/skill.gd" id="1_3n010"]
+[ext_resource type="Script" uid="uid://cotegcb2hmrk4" path="res://resources/Skill/skill.gd" id="1_3n010"]
 [ext_resource type="Script" uid="uid://h2af3uu8e1dv" path="res://test_resources/shoot.gd" id="2_w0tqp"]
 
 [resource]

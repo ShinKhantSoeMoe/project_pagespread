@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SingleDamageUseSkill" load_steps=2 format=3 uid="uid://dn5p58plu6u71"]
+
+[ext_resource type="Script" uid="uid://djhrdns82skcu" path="res://resources/Skill/Hero Skills/single_damage.gd" id="1_vw6qd"]
+
+[resource]
+script = ExtResource("1_vw6qd")
+base_damage = 6
+skill_name = "New dmg"
+skill_detail = "WPoewewa"
+energy_cost = 2
+unltimate_build = 100
+target_type = 3
+metadata/_custom_type_script = "uid://djhrdns82skcu"

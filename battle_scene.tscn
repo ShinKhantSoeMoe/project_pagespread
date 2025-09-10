@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://dydvxn7wj3bll" path="res://game_scripts/battle_manager.gd" id="1_5g7vw"]
 [ext_resource type="Script" uid="uid://cfeqhm1nm74i0" path="res://game_scripts/party_manager.gd" id="2_5joda"]
 [ext_resource type="Script" uid="uid://bftnccoakuv8w" path="res://game_scripts/enemy_manager.gd" id="3_gf131"]
-[ext_resource type="Script" uid="uid://cksfr2iuihibf" path="res://resources/character.gd" id="3_sl17i"]
+[ext_resource type="Script" uid="uid://cksfr2iuihibf" path="res://resources/Character/character.gd" id="3_sl17i"]
 [ext_resource type="Resource" uid="uid://pl5k6pdf48li" path="res://test_resources/mantis.tres" id="4_x5h4l"]
-[ext_resource type="Script" uid="uid://blw25tseqom61" path="res://resources/enemy.gd" id="6_x5h4l"]
+[ext_resource type="Script" uid="uid://blw25tseqom61" path="res://resources/Enemy/enemy.gd" id="6_x5h4l"]
 [ext_resource type="Resource" uid="uid://bpu388go2w53i" path="res://test_resources/bob.tres" id="7_vtmj2"]
 [ext_resource type="Script" uid="uid://bqcikmexq5vk" path="res://ui_manager.gd" id="8_irjls"]
 
@@ -25,8 +25,8 @@ current_character_resource = Array[ExtResource("6_x5h4l")]([ExtResource("7_vtmj2
 [node name="UIManager" type="Control" parent="BattleManager"]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1152.0
+offset_bottom = 651.0
 script = ExtResource("8_irjls")
 
 [node name="Party" type="Control" parent="BattleManager/UIManager"]
@@ -142,8 +142,8 @@ offset_bottom = 40.0
 
 [node name="GUI" type="Control" parent="BattleManager/UIManager"]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1149.0
+offset_bottom = 647.0
 
 [node name="Weapon" type="Label" parent="BattleManager/UIManager/GUI"]
 layout_mode = 0
@@ -218,8 +218,8 @@ text = "Move"
 
 [node name="SkillDetail" type="Label" parent="BattleManager/UIManager/GUI"]
 layout_mode = 0
-offset_left = 28.0
+offset_left = 12.0
 offset_top = 525.0
-offset_right = 107.0
+offset_right = 91.0
 offset_bottom = 548.0
 text = "skill detail"

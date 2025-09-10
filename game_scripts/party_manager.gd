@@ -22,3 +22,7 @@ func swap_characters(ch1_index: int,ch2_index: int):
 func move_character(ch_index: int,move_index:int):
 	var ch = current_party.pop_at(ch_index)
 	current_party.insert(move_index, ch)
+	
+func reset_party_turn():
+	for character in current_party:
+		character.reset_turn()
