@@ -19,12 +19,16 @@ func _ready():
 	UIBus.UpdateEnemyStats.connect(_on_enemy_updated)
 	UIBus.UpdateGUI.connect(_on_gui_updated)
 
-func _on_character_updated(characters: Array[Character]) -> void:
+func _on_character_updated(characters: Array[Character],character_index: int) -> void:
 	for i in range(characters.size()): 
 		if i >= character_ui_list.size():
 			continue
 		var char = characters[i]
 		var ui = character_ui_list[i]
+		if i == character_index:
+			ui.get_node("HpBar").modulate = Color(1, 0, 0,1)
+		else:
+			ui.get_node("HpBar").modulate = Color(1, 1, 1,1)
 		ui.get_node("Portrait").texture = char.get_img()
 		ui.get_node("HpBar").max_value = char.get_max_health()
 		ui.get_node("HpBar").value = char.get_current_health()
