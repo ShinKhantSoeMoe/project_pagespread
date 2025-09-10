@@ -1,23 +1,17 @@
 extends Resource
 
-class_name Skill
+class_name BaseSkill
 
 @export var skill_name: String = "Enter name"
 @export var skill_detail: String = "Enter detail"
 @export var energy_cost: int = 0
-@export var base_damage:int = 0
-@export var skill_script: GDScript
+@export var unltimate_build: int = 0
 @export var target_type: GlobalEmuns.SkillTargetType
 var used: bool = false
 
 
-func use_skill(enemy_targets: Array[Enemy],ally_targets: Array[Character],weapon: int):
-	if skill_script:
-		var skill_instance = skill_script.new()
-		if skill_instance.has_method("use_skill"):
-			skill_instance.use_skill(self, enemy_targets,ally_targets,weapon)
-	else:
-		print("No valid skill")
+func use_skill(enemy_targets: Array[Enemy],ally_targets: Array[Character], weapon: Weapon):
+	print_debug("No skill Found")
 
 func get_used():
 	return used

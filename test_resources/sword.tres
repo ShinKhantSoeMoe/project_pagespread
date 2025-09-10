@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Weapon" load_steps=2 format=3 uid="uid://b4vfwn1wavdfp"]
 
-[ext_resource type="Script" uid="uid://btqanx8cbkxpm" path="res://resources/weapon.gd" id="1_mi7os"]
+[ext_resource type="Script" uid="uid://btqanx8cbkxpm" path="res://resources/Weapon/weapon.gd" id="1_mi7os"]
 
 [resource]
 script = ExtResource("1_mi7os")

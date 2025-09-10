@@ -7,13 +7,16 @@ class_name Character
 @export var MAX_HEALTH: int
 @export var img: Texture2D
 
-@export var skills: Array[Skill]
+@export var skills: Array[BaseSkill]
+@export var ultimate_skill: BaseUltimateSkill
 @export var weapon: Weapon
 
 var max_energy: int = 2
 var energy: int = max_energy
 var current_health: int 
 var shield: int
+var ultimate_buildup:int = 0
+@export var ultimate_threshold: int 
 
 func _init():
 	current_health = MAX_HEALTH
@@ -21,7 +24,7 @@ func _init():
 
 func get_character_name():
 	return character_name
-
+	
 func get_img():
 	return img
 
@@ -42,6 +45,9 @@ func set_max_health(new_health: int):
 
 func set_current_health(new_health: int):
 	current_health = new_health
+
+func get_weapon():
+	return weapon
 
 func get_weapon_damage():
 	return weapon.damage;
@@ -94,7 +100,32 @@ func get_details():
 	return "%s\nHP: %d / %d\nEnergy: %d / %d " % [get_character_name(), get_current_health(), get_max_health(), get_energy(), get_max_energy()]
 
 func get_skill_name(index:int):
-	return skills[index].get_skill_name()
+	if skills.size() > 0:
+		return skills[index].get_skill_name()
 
 func get_skill_detail(index: int):
-	return skills[index].get_detail()
+	if skills.size() > 0:
+		return skills[index].get_detail()
+	
+func reset_turn():
+	reset_energy()
+	for skill in skills:
+		skill.used = false
+		
+### ULTIMATE STUFF
+func add_ultimate_buildup(ultimate_build:int ):
+	ultimate_buildup = min(ultimate_build + ultimate_buildup, ultimate_threshold)
+	
+func remove_ultimate_buildup(ultimate_build_remove:int ):
+	ultimate_buildup = max(ultimate_buildup - ultimate_build_remove, 0)
+	
+func reset_ultimate_buildup():
+	ultimate_buildup = 0
+	
+func use_ultimate():
+	###TODO: Targeting, energy usage, UI selection
+	if ultimate_buildup == ultimate_threshold:
+		ultimate_skill.use_skill([],[],Weapon.new())
+		reset_ultimate_buildup()
+	else:
+		print("only ", ultimate_buildup, "/", ultimate_threshold)

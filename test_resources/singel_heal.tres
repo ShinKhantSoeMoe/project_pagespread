@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SingleHealUseSkill" load_steps=2 format=3 uid="uid://bilbiogyw7pnp"]
+
+[ext_resource type="Script" uid="uid://d3d26d4sv81b4" path="res://resources/Skill/Hero Skills/single_heal.gd" id="1_wlasi"]
+
+[resource]
+script = ExtResource("1_wlasi")
+base_heal = 5
+metadata/_custom_type_script = "uid://d3d26d4sv81b4"
