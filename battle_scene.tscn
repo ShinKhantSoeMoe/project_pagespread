@@ -44,12 +44,6 @@ offset_top = 256.0
 offset_right = 669.0
 offset_bottom = 391.0
 
-[node name="StatusEffects" type="TextureRect" parent="BattleManager/UIManager/Party/Ch1" unique_id=279111521]
-layout_mode = 0
-offset_top = -36.0
-offset_right = 40.0
-offset_bottom = 4.0
-
 [node name="HpBar" type="ProgressBar" parent="BattleManager/UIManager/Party/Ch1" unique_id=1088410079]
 z_index = 1
 layout_mode = 0
@@ -105,6 +99,12 @@ horizontal_alignment = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="StatusEffects" type="HBoxContainer" parent="BattleManager/UIManager/Party/Ch1" unique_id=1138232830]
+layout_mode = 0
+offset_top = -36.0
+offset_right = 40.0
+offset_bottom = 4.0
 
 [node name="Ch2" type="Control" parent="BattleManager/UIManager/Party" unique_id=565187116]
 anchors_preset = 0
@@ -169,7 +169,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="StatusEffects" type="TextureRect" parent="BattleManager/UIManager/Party/Ch2" unique_id=438409772]
+[node name="StatusEffects" type="HBoxContainer" parent="BattleManager/UIManager/Party/Ch2" unique_id=683756683]
 layout_mode = 0
 offset_top = -36.0
 offset_right = 40.0
@@ -238,7 +238,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="StatusEffects" type="TextureRect" parent="BattleManager/UIManager/Party/Ch3" unique_id=179625803]
+[node name="StatusEffects" type="HBoxContainer" parent="BattleManager/UIManager/Party/Ch3" unique_id=2088156734]
 layout_mode = 0
 offset_top = -36.0
 offset_right = 40.0
@@ -307,7 +307,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="StatusEffects" type="TextureRect" parent="BattleManager/UIManager/Party/Ch4" unique_id=1608300446]
+[node name="StatusEffects" type="HBoxContainer" parent="BattleManager/UIManager/Party/Ch4" unique_id=933802079]
 layout_mode = 0
 offset_top = -36.0
 offset_right = 40.0
@@ -356,7 +356,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="StatusEffects" type="TextureRect" parent="BattleManager/UIManager/EnemyParty/Enemy1" unique_id=497130580]
+[node name="StatusEffects" type="HBoxContainer" parent="BattleManager/UIManager/EnemyParty/Enemy1" unique_id=1227866931]
 layout_mode = 0
 offset_left = 6.0
 offset_top = -72.0
@@ -401,7 +401,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="StatusEffects" type="TextureRect" parent="BattleManager/UIManager/EnemyParty/Enemy2" unique_id=2144686158]
+[node name="StatusEffects" type="HBoxContainer" parent="BattleManager/UIManager/EnemyParty/Enemy2" unique_id=1986058921]
 layout_mode = 0
 offset_left = 6.0
 offset_top = -72.0
@@ -446,7 +446,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="StatusEffects" type="TextureRect" parent="BattleManager/UIManager/EnemyParty/Enemy3" unique_id=555397673]
+[node name="StatusEffects" type="HBoxContainer" parent="BattleManager/UIManager/EnemyParty/Enemy3" unique_id=1516765004]
 layout_mode = 0
 offset_left = 6.0
 offset_top = -72.0
@@ -491,7 +491,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="StatusEffects" type="TextureRect" parent="BattleManager/UIManager/EnemyParty/Enemy4" unique_id=103441618]
+[node name="StatusEffects" type="HBoxContainer" parent="BattleManager/UIManager/EnemyParty/Enemy4" unique_id=1568236015]
 layout_mode = 0
 offset_left = 6.0
 offset_top = -72.0

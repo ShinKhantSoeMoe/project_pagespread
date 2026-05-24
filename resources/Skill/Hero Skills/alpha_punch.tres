@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AlphaPunchUseSkill" format=3 uid="uid://c24adms7fawe6"]
+
+[ext_resource type="Script" uid="uid://djd86kw6ilm2k" path="res://resources/Skill/Hero Skills/alpha_punch.gd" id="1_y4sgb"]
+
+[resource]
+script = ExtResource("1_y4sgb")
+skill_name = "Alpha Punch"
+skill_detail = "Deal damage to enemy"
+energy_cost = 2
+unltimate_build = 20
+target_type = 2
+target_amount = 1
+metadata/_custom_type_script = "uid://djd86kw6ilm2k"

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="HealingOrbsEffect" format=3 uid="uid://4nb0jnmlkdkx"]
 
-[ext_resource type="Texture2D" uid="uid://cx0d4qs2tckia" path="res://test_resources/images.jpeg" id="1_lftqe"]
+[ext_resource type="Texture2D" uid="uid://1kr6rhalg8iy" path="res://resources/StatusEffects/healingorb.png" id="1_lftqe"]
 [ext_resource type="Script" uid="uid://b5uaym0idu1pk" path="res://resources/StatusEffects/healing_orb.gd" id="1_mcy27"]
 
 [resource]

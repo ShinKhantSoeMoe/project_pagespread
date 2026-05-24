@@ -46,6 +46,8 @@ func handle_targeting():
 						print('out of energy, use another character')
 						switch_skill_state(GlobalEmuns.TurnStatus.TURN_CHARACTER_SELECT)
 						selected_skill_index = 0
+					UIBus.emit_enemy_status_effect_updated(enemy_manager.get_party())
+					UIBus.emit_status_effect_updated(party_manager.get_party())
 					UIBus.emit_gui_updated(selected_character,selected_skill_index)
 	else:
 		if target_type == GlobalEmuns.SkillTargetType.ENEMY:
@@ -152,9 +154,11 @@ func switch_turn_state(new_state: GlobalEmuns.GameState):
 		switch_skill_state(GlobalEmuns.TurnStatus.TURN_CHARACTER_SELECT)
 		for character in party_manager.get_party():
 			character.tick_status_effects()
+		UIBus.emit_status_effect_updated(party_manager.get_party())
 	if new_state == GlobalEmuns.GameState.ENEMY_ACTION:
 		for character in enemy_manager.get_party():
 			character.tick_status_effects()
+		UIBus.emit_enemy_status_effect_updated(enemy_manager.get_party())
 	print(new_state)
 
 func switch_skill_state(new_state: GlobalEmuns.TurnStatus):
