@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://bjgvqhyaqr58c"]
+
+[ext_resource type="Script" uid="uid://cksfr2iuihibf" path="res://resources/Character/character.gd" id="1_r7s65"]
+[ext_resource type="Texture2D" uid="uid://c4d20rvpegu1b" path="res://icon.svg" id="1_y6mxe"]
+[ext_resource type="Resource" uid="uid://b5phr8e1mjytu" path="res://resources/passives/test_passive.tres" id="2_lylh6"]
+[ext_resource type="Script" uid="uid://cotegcb2hmrk4" path="res://resources/Skill/skill.gd" id="2_y8jn7"]
+[ext_resource type="Resource" uid="uid://cvkgoq2dv257b" path="res://test_resources/birdack1.tres" id="4_7ku88"]
+[ext_resource type="Resource" uid="uid://bd4unrqi6elif" path="res://test_resources/birdack2.tres" id="5_lylh6"]
+[ext_resource type="Resource" uid="uid://c1mc8xw3vf1i7" path="res://test_resources/birdack3.tres" id="6_nw3ec"]
+[ext_resource type="Resource" uid="uid://6i6jlunfo107" path="res://resources/Skill/Hero Skills/move.tres" id="7_7ku88"]
+[ext_resource type="Resource" uid="uid://cirdjbwscnbka" path="res://test_resources/NewUltmate.tres" id="7_f4to4"]
+[ext_resource type="Resource" uid="uid://b4vfwn1wavdfp" path="res://test_resources/sword.tres" id="8_yx142"]
+
+[resource]
+script = ExtResource("1_r7s65")
+character_name = "Birdman"
+MAX_HEALTH = 75
+img = ExtResource("1_y6mxe")
+passive = ExtResource("2_lylh6")
+skills = Array[ExtResource("2_y8jn7")]([ExtResource("4_7ku88"), ExtResource("5_lylh6"), ExtResource("6_nw3ec"), ExtResource("7_7ku88")])
+ultimate_skill = ExtResource("7_f4to4")
+weapon = ExtResource("8_yx142")
+ultimate_threshold = 100
+metadata/_custom_type_script = "uid://cksfr2iuihibf"

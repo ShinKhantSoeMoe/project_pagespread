@@ -7,10 +7,13 @@ class_name Character
 @export var MAX_HEALTH: int
 @export var img: Texture2D
 
+@export var passive: Passive
 @export var skills: Array[BaseSkill]
 @export var ultimate_skill: BaseUltimateSkill
 @export var weapon: Weapon
 
+var status_effects: Array[StatusEffect] = []
+var character_index: int = 0
 var max_energy: int = 2
 var energy: int = max_energy
 var current_health: int 
@@ -27,6 +30,12 @@ func get_character_name():
 	
 func get_img():
 	return img
+
+func get_character_index():
+	return character_index
+
+func set_character_index(new_index):
+	character_index = new_index
 
 func get_max_health():
 	return MAX_HEALTH
@@ -82,6 +91,9 @@ func loss_all_shield():
 func add_sheild(amount:int):
 	shield += amount
 
+func give_healing(heal_value):
+	return passive.on_healing(self, heal_value)
+
 func heal(heal_value):
 	current_health += heal_value
 	if current_health > MAX_HEALTH:
@@ -111,7 +123,29 @@ func reset_turn():
 	reset_energy()
 	for skill in skills:
 		skill.used = false
-		
+
+### status effects
+func apply_status(effect: StatusEffect,amount:int) -> void:
+# Check if already applied — stack it instead
+	for existing in status_effects:
+		if existing.get_script() == effect.get_script():
+			existing.on_stack_added(self,amount)
+			return
+	var new_effect = effect.duplicate()
+	new_effect.stacks = min(amount, new_effect.max_stacks)  # apply initial amount
+	status_effects.append(new_effect)
+
+func tick_status_effects() -> void:
+	for effect in status_effects:
+		#effect.on_turn_start(self)
+		effect.tick(self)
+	_clean_expired_effects()
+
+func _clean_expired_effects() -> void:
+	for effect in status_effects.duplicate():  # duplicate to safely remove while iterating
+		if effect.is_expired():
+			status_effects.erase(effect)
+
 ### ULTIMATE STUFF
 func add_ultimate_buildup(ultimate_build:int ):
 	ultimate_buildup = min(ultimate_build + ultimate_buildup, ultimate_threshold)
@@ -125,7 +159,7 @@ func reset_ultimate_buildup():
 func use_ultimate():
 	###TODO: Targeting, energy usage, UI selection
 	if ultimate_buildup == ultimate_threshold:
-		ultimate_skill.use_skill([],[],Weapon.new())
+		ultimate_skill.use_skill([],[],[],[],[],Weapon.new())
 		reset_ultimate_buildup()
 	else:
 		print("only ", ultimate_buildup, "/", ultimate_threshold)

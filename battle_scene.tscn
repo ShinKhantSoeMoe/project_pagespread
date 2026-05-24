@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cet7grqi2f68x"]
+[gd_scene format=3 uid="uid://cet7grqi2f68x"]
 
 [ext_resource type="Script" uid="uid://dydvxn7wj3bll" path="res://game_scripts/battle_manager.gd" id="1_5g7vw"]
 [ext_resource type="Script" uid="uid://cfeqhm1nm74i0" path="res://game_scripts/party_manager.gd" id="2_5joda"]
@@ -6,43 +6,51 @@
 [ext_resource type="Script" uid="uid://cksfr2iuihibf" path="res://resources/Character/character.gd" id="3_sl17i"]
 [ext_resource type="Resource" uid="uid://pl5k6pdf48li" path="res://test_resources/mantis.tres" id="4_x5h4l"]
 [ext_resource type="Resource" uid="uid://bqvoqrh1c3ehk" path="res://test_resources/alphaman.tres" id="5_irjls"]
-[ext_resource type="Script" uid="uid://blw25tseqom61" path="res://resources/enemy.gd" id="6_x5h4l"]
+[ext_resource type="Script" uid="uid://blw25tseqom61" path="res://resources/Enemy/enemy.gd" id="6_x5h4l"]
+[ext_resource type="Resource" uid="uid://hfkadytkii43" path="res://test_resources/crossbow.tres" id="6_x76d4"]
+[ext_resource type="Resource" uid="uid://bjgvqhyaqr58c" path="res://test_resources/birdman.tres" id="7_715r7"]
 [ext_resource type="Resource" uid="uid://bpu388go2w53i" path="res://test_resources/bob.tres" id="7_vtmj2"]
 [ext_resource type="Script" uid="uid://bqcikmexq5vk" path="res://ui_manager.gd" id="8_irjls"]
 
-[node name="BattleScene" type="Node2D"]
+[node name="BattleScene" type="Node2D" unique_id=1636184901]
 
-[node name="BattleManager" type="Node2D" parent="."]
+[node name="BattleManager" type="Node2D" parent="." unique_id=1294440366]
 script = ExtResource("1_5g7vw")
 
-[node name="PartyManager" type="Node2D" parent="BattleManager"]
+[node name="PartyManager" type="Node2D" parent="BattleManager" unique_id=4932451]
 script = ExtResource("2_5joda")
-current_character_resource = Array[ExtResource("3_sl17i")]([ExtResource("4_x5h4l"), ExtResource("5_irjls")])
+current_character_resource = Array[ExtResource("3_sl17i")]([ExtResource("4_x5h4l"), ExtResource("5_irjls"), ExtResource("6_x76d4"), ExtResource("7_715r7")])
 
-[node name="EnemyManager" type="Node2D" parent="BattleManager"]
+[node name="EnemyManager" type="Node2D" parent="BattleManager" unique_id=667062806]
 script = ExtResource("3_gf131")
-current_character_resource = Array[ExtResource("6_x5h4l")]([ExtResource("7_vtmj2"), ExtResource("7_vtmj2")])
+current_character_resource = Array[ExtResource("6_x5h4l")]([ExtResource("7_vtmj2"), ExtResource("7_vtmj2"), ExtResource("7_vtmj2"), ExtResource("7_vtmj2")])
 
-[node name="UIManager" type="Control" parent="BattleManager"]
+[node name="UIManager" type="Control" parent="BattleManager" unique_id=513537010]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1152.0
 offset_bottom = 651.0
 script = ExtResource("8_irjls")
 
-[node name="Party" type="Control" parent="BattleManager/UIManager"]
+[node name="Party" type="Control" parent="BattleManager/UIManager" unique_id=2147228864]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Ch1" type="Control" parent="BattleManager/UIManager/Party"]
+[node name="Ch1" type="Control" parent="BattleManager/UIManager/Party" unique_id=32118556]
 anchors_preset = 0
 offset_left = 541.0
 offset_top = 256.0
 offset_right = 669.0
 offset_bottom = 391.0
 
-[node name="HpBar" type="ProgressBar" parent="BattleManager/UIManager/Party/Ch1"]
+[node name="StatusEffects" type="TextureRect" parent="BattleManager/UIManager/Party/Ch1" unique_id=279111521]
+layout_mode = 0
+offset_top = -36.0
+offset_right = 40.0
+offset_bottom = 4.0
+
+[node name="HpBar" type="ProgressBar" parent="BattleManager/UIManager/Party/Ch1" unique_id=1088410079]
 z_index = 1
 layout_mode = 0
 offset_left = 6.0
@@ -54,7 +62,7 @@ value = 150.0
 rounded = true
 show_percentage = false
 
-[node name="HpLabel" type="Label" parent="BattleManager/UIManager/Party/Ch1/HpBar"]
+[node name="HpLabel" type="Label" parent="BattleManager/UIManager/Party/Ch1/HpBar" unique_id=1332256329]
 z_index = 1
 layout_mode = 1
 anchors_preset = 8
@@ -71,7 +79,7 @@ grow_vertical = 2
 text = "hi"
 horizontal_alignment = 1
 
-[node name="EnergyBar" type="ProgressBar" parent="BattleManager/UIManager/Party/Ch1"]
+[node name="EnergyBar" type="ProgressBar" parent="BattleManager/UIManager/Party/Ch1" unique_id=1921279697]
 modulate = Color(1, 0.7, 0, 1)
 self_modulate = Color(1, 0.466667, 0, 1)
 z_index = 1
@@ -85,7 +93,7 @@ value = 2.0
 rounded = true
 show_percentage = false
 
-[node name="EnergyLabel" type="Label" parent="BattleManager/UIManager/Party/Ch1/EnergyBar"]
+[node name="EnergyLabel" type="Label" parent="BattleManager/UIManager/Party/Ch1/EnergyBar" unique_id=2125968996]
 z_index = 1
 layout_mode = 0
 offset_right = 123.0
@@ -93,20 +101,19 @@ offset_bottom = 27.0
 text = "2"
 horizontal_alignment = 1
 
-[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/Party/Ch1"]
+[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/Party/Ch1" unique_id=1904990741]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Ch2" type="Control" parent="BattleManager/UIManager/Party"]
-layout_mode = 3
+[node name="Ch2" type="Control" parent="BattleManager/UIManager/Party" unique_id=565187116]
 anchors_preset = 0
 offset_left = 732.0
 offset_top = 256.0
 offset_right = 860.0
 offset_bottom = 391.0
 
-[node name="HpBar" type="ProgressBar" parent="BattleManager/UIManager/Party/Ch2"]
+[node name="HpBar" type="ProgressBar" parent="BattleManager/UIManager/Party/Ch2" unique_id=2080005440]
 z_index = 1
 layout_mode = 0
 offset_left = 6.0
@@ -118,7 +125,7 @@ value = 150.0
 rounded = true
 show_percentage = false
 
-[node name="HpLabel" type="Label" parent="BattleManager/UIManager/Party/Ch2/HpBar"]
+[node name="HpLabel" type="Label" parent="BattleManager/UIManager/Party/Ch2/HpBar" unique_id=16157152]
 z_index = 1
 layout_mode = 1
 anchors_preset = 8
@@ -135,7 +142,7 @@ grow_vertical = 2
 text = "hi"
 horizontal_alignment = 1
 
-[node name="EnergyBar" type="ProgressBar" parent="BattleManager/UIManager/Party/Ch2"]
+[node name="EnergyBar" type="ProgressBar" parent="BattleManager/UIManager/Party/Ch2" unique_id=1509824487]
 modulate = Color(1, 0.7, 0, 1)
 self_modulate = Color(1, 0.466667, 0, 1)
 z_index = 1
@@ -149,7 +156,7 @@ value = 2.0
 rounded = true
 show_percentage = false
 
-[node name="EnergyLabel" type="Label" parent="BattleManager/UIManager/Party/Ch2/EnergyBar"]
+[node name="EnergyLabel" type="Label" parent="BattleManager/UIManager/Party/Ch2/EnergyBar" unique_id=191295508]
 z_index = 1
 layout_mode = 0
 offset_right = 123.0
@@ -157,24 +164,168 @@ offset_bottom = 27.0
 text = "2"
 horizontal_alignment = 1
 
-[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/Party/Ch2"]
+[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/Party/Ch2" unique_id=1630772244]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="EnemyParty" type="Control" parent="BattleManager/UIManager"]
+[node name="StatusEffects" type="TextureRect" parent="BattleManager/UIManager/Party/Ch2" unique_id=438409772]
+layout_mode = 0
+offset_top = -36.0
+offset_right = 40.0
+offset_bottom = 4.0
+
+[node name="Ch3" type="Control" parent="BattleManager/UIManager/Party" unique_id=1758217385]
+anchors_preset = 0
+offset_left = 874.0
+offset_top = 258.0
+offset_right = 1002.0
+offset_bottom = 393.0
+
+[node name="HpBar" type="ProgressBar" parent="BattleManager/UIManager/Party/Ch3" unique_id=920400216]
+z_index = 1
+layout_mode = 0
+offset_left = 6.0
+offset_top = 137.0
+offset_right = 128.0
+offset_bottom = 164.0
+max_value = 200.0
+value = 150.0
+rounded = true
+show_percentage = false
+
+[node name="HpLabel" type="Label" parent="BattleManager/UIManager/Party/Ch3/HpBar" unique_id=318658276]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -61.5
+offset_top = -13.5
+offset_right = 61.5
+offset_bottom = 13.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "hi"
+horizontal_alignment = 1
+
+[node name="EnergyBar" type="ProgressBar" parent="BattleManager/UIManager/Party/Ch3" unique_id=1067019432]
+modulate = Color(1, 0.7, 0, 1)
+self_modulate = Color(1, 0.466667, 0, 1)
+z_index = 1
+layout_mode = 0
+offset_left = 6.0
+offset_top = 165.0
+offset_right = 128.0
+offset_bottom = 192.0
+max_value = 2.0
+value = 2.0
+rounded = true
+show_percentage = false
+
+[node name="EnergyLabel" type="Label" parent="BattleManager/UIManager/Party/Ch3/EnergyBar" unique_id=364967785]
+z_index = 1
+layout_mode = 0
+offset_right = 123.0
+offset_bottom = 27.0
+text = "2"
+horizontal_alignment = 1
+
+[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/Party/Ch3" unique_id=514119044]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="StatusEffects" type="TextureRect" parent="BattleManager/UIManager/Party/Ch3" unique_id=179625803]
+layout_mode = 0
+offset_top = -36.0
+offset_right = 40.0
+offset_bottom = 4.0
+
+[node name="Ch4" type="Control" parent="BattleManager/UIManager/Party" unique_id=1031362240]
+anchors_preset = 0
+offset_left = 1007.0
+offset_top = 258.0
+offset_right = 1135.0
+offset_bottom = 393.0
+
+[node name="HpBar" type="ProgressBar" parent="BattleManager/UIManager/Party/Ch4" unique_id=1905663107]
+z_index = 1
+layout_mode = 0
+offset_left = 6.0
+offset_top = 137.0
+offset_right = 128.0
+offset_bottom = 164.0
+max_value = 200.0
+value = 150.0
+rounded = true
+show_percentage = false
+
+[node name="HpLabel" type="Label" parent="BattleManager/UIManager/Party/Ch4/HpBar" unique_id=349020263]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -61.5
+offset_top = -13.5
+offset_right = 61.5
+offset_bottom = 13.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "hi"
+horizontal_alignment = 1
+
+[node name="EnergyBar" type="ProgressBar" parent="BattleManager/UIManager/Party/Ch4" unique_id=365865244]
+modulate = Color(1, 0.7, 0, 1)
+self_modulate = Color(1, 0.466667, 0, 1)
+z_index = 1
+layout_mode = 0
+offset_left = 6.0
+offset_top = 165.0
+offset_right = 128.0
+offset_bottom = 192.0
+max_value = 2.0
+value = 2.0
+rounded = true
+show_percentage = false
+
+[node name="EnergyLabel" type="Label" parent="BattleManager/UIManager/Party/Ch4/EnergyBar" unique_id=1851914541]
+z_index = 1
+layout_mode = 0
+offset_right = 123.0
+offset_bottom = 27.0
+text = "2"
+horizontal_alignment = 1
+
+[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/Party/Ch4" unique_id=1055074144]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="StatusEffects" type="TextureRect" parent="BattleManager/UIManager/Party/Ch4" unique_id=1608300446]
+layout_mode = 0
+offset_top = -36.0
+offset_right = 40.0
+offset_bottom = 4.0
+
+[node name="EnemyParty" type="Control" parent="BattleManager/UIManager" unique_id=1987001129]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Enemy1" type="Control" parent="BattleManager/UIManager/EnemyParty"]
+[node name="Enemy1" type="Control" parent="BattleManager/UIManager/EnemyParty" unique_id=2058178533]
 anchors_preset = 0
 offset_left = 540.0
 offset_top = 83.0
 offset_right = 668.0
 offset_bottom = 218.0
 
-[node name="HpBar" type="ProgressBar" parent="BattleManager/UIManager/EnemyParty/Enemy1"]
+[node name="HpBar" type="ProgressBar" parent="BattleManager/UIManager/EnemyParty/Enemy1" unique_id=1464542128]
 layout_mode = 0
 offset_left = 6.0
 offset_top = -31.0
@@ -185,7 +336,7 @@ value = 150.0
 rounded = true
 show_percentage = false
 
-[node name="HpLabel" type="Label" parent="BattleManager/UIManager/EnemyParty/Enemy1/HpBar"]
+[node name="HpLabel" type="Label" parent="BattleManager/UIManager/EnemyParty/Enemy1/HpBar" unique_id=170558513]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -200,20 +351,26 @@ grow_horizontal = 2
 grow_vertical = 2
 horizontal_alignment = 1
 
-[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/EnemyParty/Enemy1"]
+[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/EnemyParty/Enemy1" unique_id=1028655262]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Enemy2" type="Control" parent="BattleManager/UIManager/EnemyParty"]
-layout_mode = 3
+[node name="StatusEffects" type="TextureRect" parent="BattleManager/UIManager/EnemyParty/Enemy1" unique_id=497130580]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -72.0
+offset_right = 46.0
+offset_bottom = -32.0
+
+[node name="Enemy2" type="Control" parent="BattleManager/UIManager/EnemyParty" unique_id=1966772997]
 anchors_preset = 0
 offset_left = 731.0
 offset_top = 82.0
 offset_right = 859.0
 offset_bottom = 217.0
 
-[node name="HpBar" type="ProgressBar" parent="BattleManager/UIManager/EnemyParty/Enemy2"]
+[node name="HpBar" type="ProgressBar" parent="BattleManager/UIManager/EnemyParty/Enemy2" unique_id=989387011]
 layout_mode = 0
 offset_left = 6.0
 offset_top = -31.0
@@ -224,7 +381,7 @@ value = 150.0
 rounded = true
 show_percentage = false
 
-[node name="HpLabel" type="Label" parent="BattleManager/UIManager/EnemyParty/Enemy2/HpBar"]
+[node name="HpLabel" type="Label" parent="BattleManager/UIManager/EnemyParty/Enemy2/HpBar" unique_id=2079522706]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -239,17 +396,114 @@ grow_horizontal = 2
 grow_vertical = 2
 horizontal_alignment = 1
 
-[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/EnemyParty/Enemy2"]
+[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/EnemyParty/Enemy2" unique_id=1432294209]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="GUI" type="Control" parent="BattleManager/UIManager"]
+[node name="StatusEffects" type="TextureRect" parent="BattleManager/UIManager/EnemyParty/Enemy2" unique_id=2144686158]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -72.0
+offset_right = 46.0
+offset_bottom = -32.0
+
+[node name="Enemy3" type="Control" parent="BattleManager/UIManager/EnemyParty" unique_id=841134808]
+anchors_preset = 0
+offset_left = 874.0
+offset_top = 78.0
+offset_right = 1002.0
+offset_bottom = 213.0
+
+[node name="HpBar" type="ProgressBar" parent="BattleManager/UIManager/EnemyParty/Enemy3" unique_id=542703694]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -31.0
+offset_right = 128.0
+offset_bottom = -4.0
+max_value = 200.0
+value = 150.0
+rounded = true
+show_percentage = false
+
+[node name="HpLabel" type="Label" parent="BattleManager/UIManager/EnemyParty/Enemy3/HpBar" unique_id=372507242]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -61.5
+offset_top = -13.5
+offset_right = 61.5
+offset_bottom = 13.5
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+
+[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/EnemyParty/Enemy3" unique_id=1743071452]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="StatusEffects" type="TextureRect" parent="BattleManager/UIManager/EnemyParty/Enemy3" unique_id=555397673]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -72.0
+offset_right = 46.0
+offset_bottom = -32.0
+
+[node name="Enemy4" type="Control" parent="BattleManager/UIManager/EnemyParty" unique_id=1860760499]
+anchors_preset = 0
+offset_left = 1010.0
+offset_top = 78.0
+offset_right = 1138.0
+offset_bottom = 213.0
+
+[node name="HpBar" type="ProgressBar" parent="BattleManager/UIManager/EnemyParty/Enemy4" unique_id=955163232]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -31.0
+offset_right = 128.0
+offset_bottom = -4.0
+max_value = 200.0
+value = 150.0
+rounded = true
+show_percentage = false
+
+[node name="HpLabel" type="Label" parent="BattleManager/UIManager/EnemyParty/Enemy4/HpBar" unique_id=805458952]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -61.5
+offset_top = -13.5
+offset_right = 61.5
+offset_bottom = 13.5
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+
+[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/EnemyParty/Enemy4" unique_id=347158418]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="StatusEffects" type="TextureRect" parent="BattleManager/UIManager/EnemyParty/Enemy4" unique_id=103441618]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -72.0
+offset_right = 46.0
+offset_bottom = -32.0
+
+[node name="GUI" type="Control" parent="BattleManager/UIManager" unique_id=409172407]
 anchors_preset = 0
 offset_right = 1149.0
 offset_bottom = 647.0
 
-[node name="Weapon" type="Label" parent="BattleManager/UIManager/GUI"]
+[node name="Weapon" type="Label" parent="BattleManager/UIManager/GUI" unique_id=1228290985]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 392.0
@@ -257,7 +511,7 @@ offset_right = 86.0
 offset_bottom = 415.0
 text = "weapon"
 
-[node name="Details" type="Label" parent="BattleManager/UIManager/GUI"]
+[node name="Details" type="Label" parent="BattleManager/UIManager/GUI" unique_id=1829288534]
 layout_mode = 0
 offset_left = 14.0
 offset_top = 236.0
@@ -267,12 +521,12 @@ text = "Mantis
 HP: 
 Energy:"
 
-[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/GUI"]
+[node name="Portrait" type="TextureRect" parent="BattleManager/UIManager/GUI" unique_id=2060389578]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Passive" type="Label" parent="BattleManager/UIManager/GUI"]
+[node name="Passive" type="Label" parent="BattleManager/UIManager/GUI" unique_id=1452219801]
 layout_mode = 0
 offset_left = 18.0
 offset_top = 329.0
@@ -280,7 +534,7 @@ offset_right = 75.0
 offset_bottom = 352.0
 text = "Passive"
 
-[node name="Skill1" type="Label" parent="BattleManager/UIManager/GUI"]
+[node name="Skill1" type="Label" parent="BattleManager/UIManager/GUI" unique_id=643832843]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 475.0
@@ -288,7 +542,7 @@ offset_right = 53.0
 offset_bottom = 498.0
 text = "Skill1"
 
-[node name="Skill2" type="Label" parent="BattleManager/UIManager/GUI"]
+[node name="Skill2" type="Label" parent="BattleManager/UIManager/GUI" unique_id=478922011]
 layout_mode = 0
 offset_left = 211.0
 offset_top = 480.0
@@ -296,7 +550,7 @@ offset_right = 252.0
 offset_bottom = 503.0
 text = "Skill2"
 
-[node name="Skill3" type="Label" parent="BattleManager/UIManager/GUI"]
+[node name="Skill3" type="Label" parent="BattleManager/UIManager/GUI" unique_id=1988681935]
 layout_mode = 0
 offset_left = 398.0
 offset_top = 479.0
@@ -304,7 +558,7 @@ offset_right = 439.0
 offset_bottom = 502.0
 text = "Skill3"
 
-[node name="Ulitimate" type="Label" parent="BattleManager/UIManager/GUI"]
+[node name="Ulitimate" type="Label" parent="BattleManager/UIManager/GUI" unique_id=1205351952]
 layout_mode = 0
 offset_left = 580.0
 offset_top = 479.0
@@ -312,7 +566,7 @@ offset_right = 648.0
 offset_bottom = 502.0
 text = "Ultimate"
 
-[node name="Move" type="Label" parent="BattleManager/UIManager/GUI"]
+[node name="Move" type="Label" parent="BattleManager/UIManager/GUI" unique_id=2097505450]
 layout_mode = 0
 offset_left = 774.0
 offset_top = 484.0
@@ -320,7 +574,7 @@ offset_right = 817.0
 offset_bottom = 507.0
 text = "Move"
 
-[node name="SkillDetail" type="Label" parent="BattleManager/UIManager/GUI"]
+[node name="SkillDetail" type="Label" parent="BattleManager/UIManager/GUI" unique_id=1295361508]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 525.0

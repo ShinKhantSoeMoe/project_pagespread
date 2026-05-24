@@ -9,14 +9,18 @@ class_name BaseSkill
 @export var target_type: GlobalEmuns.SkillTargetType
 @export var target_amount: int
 var used: bool = false
+@export var infinite_use: bool = false
 
 
-func use_skill(enemy_targets: Array[Enemy],ally_targets: Array[Character], weapon: Weapon):
+func use_skill(enemy_manager,party_manager,selected_character_index,enemy_targets: Array[Enemy],ally_targets: Array[Character], weapon: Weapon):
 	print_debug("No skill Found")
 
 func get_used():
 	return used
 
+func get_infinite_used():
+	return infinite_use
+	
 func set_used(state:bool):
 	used = state
 

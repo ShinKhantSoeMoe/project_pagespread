@@ -28,10 +28,12 @@ enum SkillTag {
 }
 
 enum SkillTargetType {
+	AllENEMIES,
 	ALLY,
 	ENEMY,
 	SELF,
 	ANY
+	
 }
 
 enum SkillTargetAmount {

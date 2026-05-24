@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://hfkadytkii43"]
+
+[ext_resource type="Texture2D" uid="uid://c4d20rvpegu1b" path="res://icon.svg" id="1_l3ccx"]
+[ext_resource type="Script" uid="uid://cksfr2iuihibf" path="res://resources/Character/character.gd" id="2_prc2n"]
+[ext_resource type="Resource" uid="uid://b5phr8e1mjytu" path="res://resources/passives/test_passive.tres" id="2_y8mjf"]
+[ext_resource type="Script" uid="uid://cotegcb2hmrk4" path="res://resources/Skill/skill.gd" id="3_y8mjf"]
+[ext_resource type="Resource" uid="uid://cr8538lr2hbbk" path="res://test_resources/bowack1.tres" id="4_l3ccx"]
+[ext_resource type="Resource" uid="uid://b8xnayq73uyad" path="res://test_resources/bowack2.tres" id="5_prc2n"]
+[ext_resource type="Resource" uid="uid://qtp3ahpwoj3w" path="res://test_resources/bowack3.tres" id="6_y8mjf"]
+[ext_resource type="Resource" uid="uid://6i6jlunfo107" path="res://resources/Skill/Hero Skills/move.tres" id="7_prc2n"]
+[ext_resource type="Resource" uid="uid://cirdjbwscnbka" path="res://test_resources/NewUltmate.tres" id="7_urpxk"]
+[ext_resource type="Resource" uid="uid://b4vfwn1wavdfp" path="res://test_resources/sword.tres" id="8_rwcyf"]
+
+[resource]
+script = ExtResource("2_prc2n")
+character_name = "crossbow"
+MAX_HEALTH = 60
+img = ExtResource("1_l3ccx")
+passive = ExtResource("2_y8mjf")
+skills = Array[ExtResource("3_y8mjf")]([ExtResource("4_l3ccx"), ExtResource("5_prc2n"), ExtResource("6_y8mjf"), ExtResource("7_prc2n")])
+ultimate_skill = ExtResource("7_urpxk")
+weapon = ExtResource("8_rwcyf")
+ultimate_threshold = 100
+metadata/_custom_type_script = "uid://cksfr2iuihibf"

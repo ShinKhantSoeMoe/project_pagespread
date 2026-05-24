@@ -9,5 +9,6 @@ skill_name = "New dmg"
 skill_detail = "WPoewewa"
 energy_cost = 2
 unltimate_build = 100
-target_type = 3
+target_type = 1
+target_amount = 1
 metadata/_custom_type_script = "uid://djhrdns82skcu"

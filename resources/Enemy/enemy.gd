@@ -5,9 +5,17 @@ class_name Enemy
 @export var enemy_name: String 
 @export var MAX_HEALTH: int
 @export var img: Texture2D
-
+var enemy_index: int = 0
 var current_health: int 
 var shield: int
+var status_effects: Array[StatusEffect] = []
+
+
+func get_enemy_index():
+	return enemy_index
+
+func set_enemy_index(new_index):
+	enemy_index = new_index
 
 func _init():
 	current_health = MAX_HEALTH
@@ -51,3 +59,24 @@ func heal(heal_value):
 	current_health += heal_value
 	if current_health > MAX_HEALTH:
 		current_health = MAX_HEALTH
+
+func apply_status(effect: StatusEffect,amount:int) -> void:
+# Check if already applied — stack it instead
+	for existing in status_effects:
+		if existing.get_script() == effect.get_script():
+			existing.on_stack_added_enemy(self,amount)
+			return
+	var new_effect = effect.duplicate()
+	new_effect.stacks = min(amount, new_effect.max_stacks)  # apply initial amount
+	status_effects.append(new_effect)
+
+func tick_status_effects() -> void:
+	for effect in status_effects:
+		#effect.on_turn_start(self)
+		effect.tick_enemy(self)
+	_clean_expired_effects()
+
+func _clean_expired_effects() -> void:
+	for effect in status_effects.duplicate():  # duplicate to safely remove while iterating
+		if effect.is_expired():
+			status_effects.erase(effect)

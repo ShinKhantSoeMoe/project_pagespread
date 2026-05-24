@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BurnEffect" format=3 uid="uid://cgr08xiyd5dsc"]
+
+[ext_resource type="Script" uid="uid://crvusfo1auqyg" path="res://resources/StatusEffects/burn.gd" id="1_xlowt"]
+[ext_resource type="Texture2D" uid="uid://c4d20rvpegu1b" path="res://icon.svg" id="1_xtt31"]
+
+[resource]
+script = ExtResource("1_xlowt")
+effect_name = "Burn"
+description = "Deal 1 damage at the start of turn"
+status_type = 1
+max_stacks = 99
+img = ExtResource("1_xtt31")
+metadata/_custom_type_script = "uid://crvusfo1auqyg"

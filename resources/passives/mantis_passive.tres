@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="HealingBoostPassive" format=3 uid="uid://dxyhse2yc17x3"]
+
+[ext_resource type="Script" uid="uid://d1wsfobb3iwmo" path="res://resources/passives/mantis_passive.gd" id="1_k3utb"]
+
+[resource]
+script = ExtResource("1_k3utb")
+passive_name = "Healing Boost"
+description = "Increase healing by 50% when HP is full"
+metadata/_custom_type_script = "uid://8msrdyuut01j"

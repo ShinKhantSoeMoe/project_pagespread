@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Move" format=3 uid="uid://6i6jlunfo107"]
+
+[ext_resource type="Script" uid="uid://bvrsyeaur5ix6" path="res://resources/Skill/Hero Skills/move.gd" id="1_7cxlg"]
+
+[resource]
+script = ExtResource("1_7cxlg")
+base_move = 1
+skill_name = "move"
+energy_cost = 1
+target_type = 1
+target_amount = 1
+infinite_use = true
+metadata/_custom_type_script = "uid://bvrsyeaur5ix6"

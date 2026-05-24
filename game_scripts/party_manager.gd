@@ -4,10 +4,11 @@ extends Node2D
 var current_party: Array[Character] = []
 
 func _ready():
-	for i in range(2):
+	for i in range(4):
 		var instance = current_character_resource[i].duplicate() as Character
 		
-		instance.current_health = instance.MAX_HEALTH
+		instance.current_health = 50#instance.MAX_HEALTH
+		instance.set_character_index(i)
 		current_party.append(instance)
 		
 
@@ -24,6 +25,7 @@ func swap_characters(ch1_index: int,ch2_index: int):
 	var temp = current_party[ch1_index]
 	current_party[ch1_index] = current_party[ch2_index]
 	current_party[ch2_index] = temp
+	UIBus.emit_character_updated(get_party(),ch2_index)
 
 func move_character(ch_index: int,move_index:int):
 	var ch = current_party.pop_at(ch_index)

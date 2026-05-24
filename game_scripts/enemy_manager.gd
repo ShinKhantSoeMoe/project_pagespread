@@ -4,10 +4,11 @@ extends Node2D
 var current_party: Array[Enemy] = []
 
 func _ready():
-	for i in range(2):
+	for i in range(4):
 		var instance = current_character_resource[i].duplicate() as Enemy
 		
 		instance.current_health = instance.MAX_HEALTH
+		instance.set_enemy_index(i)
 		current_party.append(instance)
 		
 

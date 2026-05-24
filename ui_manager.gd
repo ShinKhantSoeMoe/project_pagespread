@@ -14,10 +14,14 @@ extends Control
 var skills: Array = []
 
 func _ready():
-	skills = [skill_1,skill_2,skill_3]
+	skills = [skill_1,skill_2,skill_3,move]
 	UIBus.UpdateCharacterStats.connect(_on_character_updated)
 	UIBus.UpdateEnemyStats.connect(_on_enemy_updated)
 	UIBus.UpdateGUI.connect(_on_gui_updated)
+	UIBus.UpdateTarget.connect(_on_target_updated)
+	UIBus.UpdateEnemyTarget.connect(_on_enemy_target_updated)
+	UIBus.UpdateStatusEffect.connect(_on_status_effect_updated)
+	UIBus.UpdateEnemyStatusEffect.connect(_on_enemy_status_effect_updated)
 
 func _on_character_updated(characters: Array[Character],character_index: int) -> void:
 	for i in range(characters.size()): 
@@ -58,3 +62,47 @@ func _on_gui_updated(character: Character, skill_index: int) -> void:
 		skills[i].modulate = Color(1, 1, 1,1)
 	skills[skill_index].modulate = Color(1, 0, 0,1) 
 	skill_detail.text = character.get_skill_detail(skill_index)
+
+func _on_target_updated(characters: Array[Character],character_index: int) -> void:
+	for i in range(characters.size()): 
+		if i >= character_ui_list.size():
+			continue
+		var char = characters[i]
+		var ui = character_ui_list[i]
+		if i == character_index:
+			ui.get_node("Portrait").modulate = Color(1, 0, 0,1)
+		else:
+			ui.get_node("Portrait").modulate = Color(1, 1, 1,1)
+
+func _on_enemy_target_updated(enemies: Array[Enemy],character_index: int) -> void:
+	for i in range(enemies.size()): 
+		if i >= enemy_ui_list.size():
+			continue
+		var char = enemies[i]
+		var ui = enemy_ui_list[i]
+		if i == character_index:
+			ui.get_node("Portrait").modulate = Color(1, 0, 0,1)
+		else:
+			ui.get_node("Portrait").modulate = Color(1, 1, 1,1)
+
+func _on_status_effect_updated(characters: Array[Character],character_index: int) -> void:
+	for i in range(characters.size()): 
+		if i >= character_ui_list.size():
+			continue
+		var char = characters[i]
+		var ui = character_ui_list[i]
+		if i == character_index:
+			ui.get_node("Portrait").modulate = Color(1, 0, 0,1)
+		else:
+			ui.get_node("Portrait").modulate = Color(1, 1, 1,1)
+
+func _on_enemy_status_effect_updated(enemies: Array[Enemy],character_index: int) -> void:
+	for i in range(enemies.size()): 
+		if i >= enemy_ui_list.size():
+			continue
+		var char = enemies[i]
+		var ui = enemy_ui_list[i]
+		if i == character_index:
+			ui.get_node("Portrait").modulate = Color(1, 0, 0,1)
+		else:
+			ui.get_node("Portrait").modulate = Color(1, 1, 1,1)

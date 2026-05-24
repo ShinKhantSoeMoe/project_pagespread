@@ -1,15 +1,13 @@
-[gd_resource type="Resource" script_class="Skill" load_steps=3 format=3 uid="uid://cq0q2tynd4ab4"]
+[gd_resource type="Resource" script_class="BaseSkill" load_steps=2 format=3 uid="uid://cq0q2tynd4ab4"]
 
 [ext_resource type="Script" uid="uid://cotegcb2hmrk4" path="res://resources/Skill/skill.gd" id="1_4w8x2"]
-[ext_resource type="Script" uid="uid://c20yph7f41f7f" path="res://test_resources/heal.gd" id="2_5wmvd"]
 
 [resource]
 script = ExtResource("1_4w8x2")
 skill_name = "heal"
 skill_detail = "heal 1 ally"
 energy_cost = 1
-base_damage = 0
-skill_script = ExtResource("2_5wmvd")
+unltimate_build = 0
 target_type = 0
 target_amount = 1
 metadata/_custom_type_script = "uid://cotegcb2hmrk4"

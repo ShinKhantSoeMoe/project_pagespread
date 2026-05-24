@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="HealingOrbsUseSkill" format=3 uid="uid://dqn4lw72pomft"]
+
+[ext_resource type="Script" uid="uid://bdtu0214t55ap" path="res://resources/Skill/Hero Skills/healing_orbs.gd" id="1_3dqrh"]
+
+[resource]
+script = ExtResource("1_3dqrh")
+skill_name = "Healing orbs"
+skill_detail = "Give healing orbs to an ally"
+energy_cost = 1
+unltimate_build = 10
+target_type = 1
+target_amount = 1
+metadata/_custom_type_script = "uid://bdtu0214t55ap"

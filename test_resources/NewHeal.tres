@@ -1,13 +1,13 @@
-[gd_resource type="Resource" script_class="SingleHealUseSkill" load_steps=2 format=3 uid="uid://gl187l6joqrg"]
+[gd_resource type="Resource" script_class="SwapEnemiesUseSkill" format=3 uid="uid://gl187l6joqrg"]
 
 [ext_resource type="Script" uid="uid://d3d26d4sv81b4" path="res://resources/Skill/Hero Skills/single_heal.gd" id="1_p2cpo"]
 
 [resource]
 script = ExtResource("1_p2cpo")
-base_heal = 4
+base_heal = 10
 skill_name = "New heal"
 skill_detail = "New healing"
 energy_cost = 1
 unltimate_build = 10
-target_type = 0
+target_amount = 1
 metadata/_custom_type_script = "uid://d3d26d4sv81b4"

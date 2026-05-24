@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="HeatVisionUseSkill" format=3 uid="uid://dxqfagn8gdrcm"]
+
+[ext_resource type="Script" uid="uid://c522nvqfei4qo" path="res://resources/Skill/Hero Skills/heat_vision.gd" id="1_voo72"]
+
+[resource]
+script = ExtResource("1_voo72")
+orb_amount = 1
+skill_name = "Heat Vision"
+skill_detail = "Deal damage and apply burn to all enemies"
+energy_cost = 2
+unltimate_build = 20
+target_amount = 1
+metadata/_custom_type_script = "uid://c522nvqfei4qo"

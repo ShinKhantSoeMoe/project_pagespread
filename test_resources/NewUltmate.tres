@@ -4,4 +4,10 @@
 
 [resource]
 script = ExtResource("1_bd2rt")
+skill_name = "Enter name"
+skill_detail = "Enter detail"
+energy_cost = 0
+unltimate_build = 0
+target_type = 1
+target_amount = 1
 metadata/_custom_type_script = "uid://c3amjp56jpprj"

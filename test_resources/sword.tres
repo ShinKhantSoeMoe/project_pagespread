@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="Weapon" load_steps=2 format=3 uid="uid://b4vfwn1wavdfp"]
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://b4vfwn1wavdfp"]
 
 [ext_resource type="Script" uid="uid://btqanx8cbkxpm" path="res://resources/Weapon/weapon.gd" id="1_mi7os"]
 
 [resource]
 script = ExtResource("1_mi7os")
 weapon_name = "sword"
-damage = 5
+damage = 10
 metadata/_custom_type_script = "uid://btqanx8cbkxpm"
